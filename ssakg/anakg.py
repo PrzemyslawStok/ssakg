@@ -186,21 +186,17 @@ class ANAKG:
         for i in range(len(self.graph_matrices)):
             self.graph_matrices[i] = np.pad(self.graph_matrices[i], (0, dim_to_add), 'constant')
 
-    def __sequence_to_subgraph(self, sequence: np.ndarray, use_temp_graph=True) -> np.ndarray:
+    def __sequence_to_subgraph(self, sequence: np.ndarray, use_temp_graph=True) -> np.ndarray|None:
         temp_graph = None
         if use_temp_graph:
             temp_graph = np.zeros(self.graph.shape, dtype=self.dtype)
+            temp_graph[np.ix_(sequence,sequence)] = self.subgraph_pattern
+        else:
+            if self.bit_based:
+                self.graph[np.ix_(sequence,sequence)] = np.bitwise_or(self.graph[np.ix_(sequence,sequence)],self.subgraph_pattern)
+            else:
+                self.graph[np.ix_(sequence,sequence)] += self.subgraph_pattern
 
-        for i in range(self.subgraph_dim):
-            for j in range(self.subgraph_dim):
-                if use_temp_graph:
-                    temp_graph[sequence[i], sequence[j]] = self.subgraph_pattern[i, j]
-                else:
-                    if self.bit_based:
-                        self.graph[sequence[i], sequence[j]] = np.bitwise_or(self.graph[sequence[i], sequence[j]],
-                                                                             self.subgraph_pattern[i, j])
-                    else:
-                        self.graph[sequence[i], sequence[j]] += self.subgraph_pattern[i, j]
 
         if use_temp_graph:
             if self.bit_based:
