@@ -6,6 +6,11 @@ from ssakg.ordering_algorithms import WeightedEdgesNodeOrderingAlgorithm, Simple
 
 from ssakg import SSAKG, SSAKG_Tester, SequenceGenerator
 
+def format_table(dataframe:pd.DataFrame):
+    # noinspection PyTypeChecker
+    return dataframe.style.format("{:.2g}%").format("{:.2g}s",
+                                                              subset=(pd.IndexSlice[:, ["elapsed"]],
+                                                                      dataframe.columns))
 
 def table_symbols_sequences(symbols_list: list[int], number_of_sequences_list: list[int], context_length,
                             sequence_length=15, unique_elements=False,
@@ -51,10 +56,7 @@ def table_symbols_sequences(symbols_list: list[int], number_of_sequences_list: l
     caption = f"Scene recognition error for various dataset size for sequence length {sequence_length}, context length {context_length}."
     dataframe = pd.DataFrame(data_table, index=index, columns=dataframe_columns)
 
-    # noinspection PyTypeChecker
-    formated_table = dataframe.style.format("{:.2g}%").format("{:.2g}s",
-                                                              subset=(pd.IndexSlice[:, ["elapsed"]],
-                                                                      dataframe.columns))
+    formated_table = format_table(dataframe)
 
     return dataframe, caption, formated_table
 
