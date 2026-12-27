@@ -7,3 +7,4 @@ dist
 ssakg.egg-info
 build
 microrna/data/mature_converted.csv
+.ipynb_checkpoints/

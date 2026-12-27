@@ -62,7 +62,7 @@ def table_symbols_sequences_full(symbols_list: list[int], number_of_sequences_li
             data_table[row_height * i + 4, j] = 100 - unsorted_percentage_bits
             data_table[row_height * i + 5, j] = elapsed_time_bits
 
-    caption = f"Scene recognition error for various dataset size for sequence length {sequence_length}, context length {context_length}."
+    caption = f"Sequence retrieval error for various numbers of stored sequences for sequence length {sequence_length}, context length {context_length}."
     dataframe = pd.DataFrame(data_table, index=index, columns=dataframe_columns)
     formated_table = dataframe.style.format("{:.2g}%").format("{:.2g}s",
                                                               subset=(pd.IndexSlice[:, ["elapsed", "bits elapsed"]],

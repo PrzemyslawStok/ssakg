@@ -53,7 +53,7 @@ def table_symbols_sequences(symbols_list: list[int], number_of_sequences_list: l
             data_table[row_height * i, j] = 100 - sorted_percentage_bits
             data_table[row_height * i + 1, j] = elapsed_time_bits
 
-    caption = f"Scene recognition error for various dataset size for sequence length {sequence_length}, context length {context_length}."
+    caption = f"Sequence retrieval error for various numbers of stored sequences for sequence length {sequence_length}, context length {context_length}."
     dataframe = pd.DataFrame(data_table, index=index, columns=dataframe_columns)
 
     formated_table = format_table(dataframe)
@@ -98,7 +98,7 @@ def table_various_context(no_symbols: int, number_of_sequences_list: list[int], 
             data_table[2 * i + 1, j] = 100 - ssakg_tester_bits.make_test(context_length=length,
                                                                          show_progress=show_progress)
 
-    caption = f"Scene recognition error for various dataset and context sizes for sequence length {sequence_length}, number of symbols {no_symbols}."
+    caption = f"Sequence retrieval error for various numbers of stored sequences and context sizes for sequence length {sequence_length}, number of symbols {no_symbols}."
     return pd.DataFrame(data_table, index=index, columns=dataframe_columns), caption
 
 
