@@ -22,9 +22,9 @@ def create_ssakg_test(bit_based=False, number_of_symbols=1000, number_of_sequenc
 
 def simple_read(bit_based: bool):
     ssakg = SSAKG(number_of_symbols=20, sequence_length=5, graphs_to_drawing=False, bit_based=bit_based)
-    ssakg.insert(np.array([[5, 1, 3, 5, 7], [1, 5, 9, 8, 5], [5, 1, 11, 2, 15]]))
+    ssakg.insert(np.array([[5, 1, 3, 5, 7], [1, 5, 9, 5, 5], [5, 1, 11, 2, 15]]))
 
-    read_sequence = ssakg.get_sequence([3, 1, "5_2"])
+    read_sequence = ssakg.get_sequence([1, 9, "5_3"])
     print(read_sequence)
 
 

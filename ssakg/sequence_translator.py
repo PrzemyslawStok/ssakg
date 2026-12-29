@@ -41,8 +41,9 @@ class SequenceTranslator:
         if symbol_tuple[1] == 1:
             return symbol_tuple[0]
         else:
-            address_value = self.sequence_symbols_dictionary.item(symbol_tuple)
-            return int(address_value) + self.no_unique_symbols
+            address_value = self.sequence_symbols_dictionary.item((symbol_tuple[0], symbol_tuple[1] - 1))
+            # address_value = self.sequence_symbols_dictionary.item(symbol_tuple)
+            return int(address_value) + self.no_unique_symbols - 1
 
     def __translate_sequence_tuples(self, sequence_tuple: np.ndarray) -> np.ndarray:
         # This function translates sequences with repeated elements into sequences with unique elements.
