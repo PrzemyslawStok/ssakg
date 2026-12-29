@@ -5,7 +5,7 @@ It can memorize sequences and then read them using a context.
 The context contains random sequence elements. The elements of the context are not ordered.
 ## Requirements
 
-- **Python Version:** 3.10-3.12
+- **Python Version:** 3.10-3.13
 ## Installation
 
 Use the package manager [pip](https://pip.pypa.io/en/stable/) to install ssakg.

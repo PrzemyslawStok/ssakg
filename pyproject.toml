@@ -50,8 +50,10 @@ keywords = [
 "Homepage" = "https://github.com/PrzemyslawStok/ssakg"
 
 [tool.setuptools]
-packages = { find = { } }
 include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["ssakg*"]
 
 [tool.setuptools.package-data]
 "*" = ["*.c"]
