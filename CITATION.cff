@@ -4,7 +4,7 @@ message: "If you use SSAKG, please cite the associated publication."
 
 title: "SSAKG"
 type: software
-version: "2.1.0a1"
+version: "2.1.0a2"
 
 url: "https://github.com/PrzemyslawStok/ssakg"
 

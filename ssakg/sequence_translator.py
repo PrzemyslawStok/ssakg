@@ -114,7 +114,7 @@ class SequenceTranslator:
         return current_enumerated_sequence
 
     def __check_symbol_value_in_range(self, symbol: int) -> bool:
-        if symbol > self.no_unique_symbols or symbol < 0:
+        if symbol >= self.no_unique_symbols or symbol < 0:
             return False
         else:
             return True
@@ -130,9 +130,12 @@ class SequenceTranslator:
         for symbol in sequence:
             if type(symbol) == str:
                 tuple_symbol = self.__symbol_to_tuple(symbol)
-                if self.__check_symbol_value_in_range(tuple_symbol[0]):
-                    symbol_number = self.__symbol_number_from_tuple(tuple_symbol)
-                    decoded_sequence.append(symbol_number)
+                if tuple_symbol is not None:
+                    if self.__check_symbol_value_in_range(tuple_symbol[0]):
+                        symbol_number = self.__symbol_number_from_tuple(tuple_symbol)
+                        decoded_sequence.append(symbol_number)
+                    else:
+                        warnings.warn(f"Symbol {symbol} not in range, will be omitted.")
                 else:
                     warnings.warn(f"Symbol {symbol} not in range, will be omitted.")
             else:

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ssakg"
-version = "2.1.0a1"
+version = "2.1.0a2"
 description = "Sequential Structural Associative Knowledge Graph (ssakg)"
 readme = "README_PYPI.md"
 requires-python = ">=3.10,<3.14"

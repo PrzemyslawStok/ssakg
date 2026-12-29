@@ -35,6 +35,8 @@ class ANAKG:
         # Do not use it for other purposes.
 
         self.graph_dim = graph_dim
+        self.initial_graph_dim = graph_dim
+
         self.subgraph_dim = subgraph_dim
 
         self.bit_based = bit_based
@@ -308,10 +310,11 @@ class ANAKG:
         return self.sequence_translator.translate_sequence(context, add_to_dictionary=False)[0]
 
     def clear(self):
+        self.graph_dim = self.initial_graph_dim
         self.graph = self.__crate_graph()
         self.sequences = []
         self.sequence_translator = SequenceTranslator(no_unique_symbols=self.graph_dim,
-                                                      sequence_length=self.subgraph_dim, dtype=self.dtype)
+                                                      sequence_length=self.subgraph_dim, dtype=self.translator_dtype)
         self.graph_matrices = []
 
     @staticmethod

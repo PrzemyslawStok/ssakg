@@ -51,6 +51,11 @@ class SSAKG(ANAKG):
             Context used to retrieve the sequence from memory.
         """
         context = self.sequence_from_placeholders(context)
+
+        if len(context) == 0:
+            warnings.warn("Context is empty.")
+            return None
+
         return self.__get_sequence(context, decode_sequence=True, context_is_translated=True)
 
     def insert_sequence(self, sequence: np.ndarray | list) -> np.ndarray | None:
